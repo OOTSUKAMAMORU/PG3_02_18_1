@@ -1,21 +1,30 @@
-#include <iostream>
-#include <thread>
+#include "Circle.h"
+#include "IShape.h"
+#include "Rectangle.h"
+#include <stdio.h>
 
-using namespace std;
+int main(void) {
 
-void PrintThread(uint32_t num) { cout << "thread" << num << endl; }
+    IShape* shape[2]; // 図形クラスのポインタ型配列
 
-int main() {
+    shape[0] = new Circle;    // 円クラス
+    shape[1] = new Rectangle; // 四角形クラス
 
-	// マルチスレッドではある
-	thread t1(PrintThread, 1);
-	t1.join();
+    printf("円の半径:4\n短形の底辺:2\n短形の高さ:3\n");
 
-	thread t2(PrintThread, 2);
-	t2.join();
+    // 面積を計算
+    for (int i = 0; i < 2; i++)
+        shape[i]->Size();
 
-	thread t3(PrintThread, 3);
-	t3.join();
+    printf("\n");
 
-	return 0;
+    // 面積を画面に表示
+    for (int i = 0; i < 2; i++)
+        shape[i]->Draw();
+
+    // メモリ解放（重要）
+    for (int i = 0; i < 2; i++)
+        delete shape[i];
+
+    return 0;
 }
