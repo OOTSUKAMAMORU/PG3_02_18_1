@@ -1,7 +1,7 @@
 #pragma once
 #include <stdio.h>
 
-class IShape {
+class IShapea {
 public:
 	virtual void Size() = 0; // –ÊÏ‚ğŒvZ
 	virtual void Draw() = 0; // –ÊÏ‚ğ•\¦
